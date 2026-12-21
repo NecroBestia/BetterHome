@@ -1,0 +1,171 @@
+/* Selector de carpetas de widgets (src/presentation/widgets/pickers/):
+   panel plano y silencioso: buscador con lupa, árbol con iconos de carpeta
+   y guía de indentación. Sin contadores ni cajas extra. */
+
+.nv-folder-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px;
+  border: 1px solid var(--nv-border-soft);
+  border-radius: 10px;
+  background: var(--nv-overlay);
+  color: var(--nv-text);
+}
+
+.nv-folder-picker[hidden] {
+  display: none;
+}
+
+.nv-folder-picker__search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.nv-folder-picker__search-icon {
+  position: absolute;
+  left: 10px;
+  display: grid;
+  place-items: center;
+  color: var(--nv-faint);
+  pointer-events: none;
+}
+
+.nv-folder-picker__search-icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+:is(.nv-modal, .nv-settings, .nv-dialog) .nv-folder-picker__search {
+  width: 100%;
+  box-sizing: border-box;
+  height: 34px;
+  padding: 5px 10px 5px 32px;
+  border: 1px solid var(--nv-border-soft);
+  border-radius: 8px;
+  background: var(--nv-surface-2, var(--nv-bg));
+  color: var(--nv-text);
+  font-family: var(--nv-font);
+  font-size: 13.5px;
+  line-height: 1.4;
+  transition:
+    border-color 120ms ease,
+    box-shadow 120ms ease;
+}
+
+:is(.nv-modal, .nv-settings, .nv-dialog) .nv-folder-picker__search:hover {
+  border-color: var(--nv-border);
+}
+
+:is(.nv-modal, .nv-settings, .nv-dialog) .nv-folder-picker__search:focus {
+  border-color: var(--nv-accent);
+  outline: none;
+  box-shadow: 0 0 0 3px var(--nv-accent-soft);
+}
+
+.nv-folder-picker__body {
+  min-height: 0;
+  max-height: 260px;
+  overflow-y: auto;
+  /* Scroll anidado: al llegar al tope/fondo del árbol, la rueda sigue
+     al modal en vez de quedar atrapada en el picker. */
+  overscroll-behavior: contain;
+  padding: 2px 2px 2px 0;
+}
+
+.nv-folder-picker__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nv-folder-picker__list > .nv-folder-picker__item > .nv-folder-picker__list {
+  /* Guía de indentación: el anidado se lee como árbol, no como lista plana. */
+  margin: 0 0 0 13px;
+  padding: 2px 0 2px 12px;
+  border-left: 1px solid var(--nv-border-soft);
+}
+
+:is(.nv-modal, .nv-settings, .nv-dialog) .nv-folder-picker__row {
+  appearance: none;
+  -webkit-appearance: none;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  width: 100%;
+  min-height: 30px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--nv-text);
+  font: inherit;
+  font-size: 13.5px;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+}
+
+:is(.nv-modal, .nv-settings, .nv-dialog) .nv-folder-picker__row:hover {
+  background: var(--nv-soft-hover, var(--nv-accent-soft));
+}
+
+:is(.nv-modal, .nv-settings, .nv-dialog) .nv-folder-picker__row:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--nv-accent-soft);
+}
+
+:is(.nv-modal, .nv-settings, .nv-dialog) .nv-folder-picker__row[data-selected] {
+  background: var(--nv-accent-soft);
+  font-weight: 600;
+}
+
+.nv-folder-picker__toggle {
+  flex: 0 0 12px;
+  font-size: 10px;
+  text-align: center;
+  color: var(--nv-faint);
+  cursor: pointer;
+}
+
+.nv-folder-picker__icon {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  color: var(--nv-accent-strong, var(--nv-muted));
+}
+
+.nv-folder-picker__icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.nv-folder-picker__name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nv-folder-picker__check {
+  flex: 0 0 auto;
+  color: var(--nv-accent);
+  font-weight: 700;
+}
+
+.nv-folder-picker__empty {
+  margin: 0;
+  padding: 8px 12px;
+  color: var(--nv-muted);
+  font-size: 13px;
+}
+
+/* Filas de archivo dentro del árbol (mismo reset, icono de nota). */
+:is(.nv-modal, .nv-settings, .nv-dialog) .nv-folder-picker__row--file .nv-folder-picker__icon {
+  color: var(--nv-faint);
+}

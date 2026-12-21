@@ -1,0 +1,75 @@
+/* Necros Home — accesorio de estadísticas.
+   Matriz de métricas con hairlines internas: números grandes, etiquetas chicas.
+   La grilla es dato puro, así que conserva el radio mínimo del sistema. */
+
+.nv-stats {
+  height: 100%;
+  padding: 1px;
+  box-sizing: border-box;
+  container-type: inline-size;
+  container-name: nv-stats;
+}
+
+.nv-stats__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  height: 100%;
+  align-content: stretch;
+  overflow: hidden;
+  border: 1px solid var(--nv-border-soft);
+  border-radius: var(--nv-radius);
+  background: var(--nv-border-soft);
+}
+
+.nv-stats__metric {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 0;
+  background: var(--nv-bg);
+  transition: background-color 120ms ease;
+}
+
+.nv-stats__metric:hover {
+  background: color-mix(in srgb, var(--text-normal, #dadada) 3%, var(--nv-bg));
+}
+
+.nv-stats__value {
+  color: var(--nv-text);
+  font-family: var(--nv-mono);
+  font-size: 22px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.nv-stats__label {
+  color: var(--nv-muted);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.nv-stats__empty {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 14px;
+  color: var(--nv-muted);
+  background: var(--nv-bg);
+  font-size: 12.5px;
+}
+
+/* Accesorio de dos columnas (o más angosto): dos métricas por fila. */
+@container nv-stats (max-width: 300px) {
+  .nv-stats__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

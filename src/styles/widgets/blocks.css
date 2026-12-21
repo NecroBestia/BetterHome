@@ -1,0 +1,151 @@
+/* Necros Home — bloques de carpetas.
+   Secciones con micro-etiqueta y bloques sin caja: el nombre del bloque es el
+   título y las páginas se separan por hover tonal. */
+
+.nv-blocks {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.nv-blocks__section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 14px 18px;
+  align-items: start;
+}
+
+.nv-blocks__section + .nv-blocks__section {
+  margin-top: 2px;
+  padding-top: 18px;
+  border-top: 1px solid var(--nv-border);
+}
+
+.nv-blocks__section-title {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--nv-muted);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.nv-blocks__section-title::after {
+  content: "";
+  flex: 1 1 auto;
+  height: 1px;
+  background: var(--nv-border-soft);
+}
+
+.nv-blocks__empty {
+  margin: 0;
+  color: var(--nv-muted);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.nv-blocks__block {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid var(--nv-border-soft);
+  border-radius: 10px;
+  background: var(--nv-overlay);
+  transition:
+    border-color 140ms ease,
+    background-color 140ms ease;
+}
+
+.nv-blocks__block:hover {
+  border-color: var(--nv-border);
+  background: var(--nv-overlay-strong);
+}
+
+.nv-blocks__block-title {
+  margin: 0;
+  color: var(--nv-text);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.45;
+  text-transform: none;
+}
+
+.nv-blocks__pages {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nv-blocks__page {
+  margin: 0;
+  min-width: 0;
+}
+
+.nv-blocks__link {
+  display: block;
+  width: 100%;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--nv-muted);
+  font: inherit;
+  font-size: 12.5px;
+  line-height: 1.45;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    color 120ms ease;
+}
+
+.nv-blocks__link:hover {
+  background: var(--nv-soft-hover);
+  color: var(--nv-text);
+}
+
+.nv-blocks__link:focus-visible {
+  outline: 2px solid var(--nv-accent);
+  outline-offset: -2px;
+}
+
+@media (pointer: coarse) {
+  .nv-blocks__link {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    padding-block: 8px;
+  }
+}
+
+/* Reset explícito: el botón de Obsidian no debe convertir cada nota en una
+   barra gris de ancho completo. */
+.necros-home-view .nv-blocks button.nv-blocks__link {
+  display: block;
+  border: 0;
+  background: transparent;
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+  justify-content: flex-start;
+  text-align: left;
+}

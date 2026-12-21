@@ -1,0 +1,104 @@
+/* Necros Home — accesorio de tareas de la semana.
+   La fecha es metadato (mono, tabular); las tareas se leen como filas planas. */
+
+.nv-week {
+  height: 100%;
+  padding: 1px;
+  box-sizing: border-box;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.nv-week__content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.nv-week__loading {
+  margin: 0;
+  padding: 8px 0;
+  color: var(--nv-muted);
+  font-size: 12.5px;
+  animation: nv-week-pulse 1.3s ease-in-out infinite;
+}
+
+@keyframes nv-week-pulse {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+.nv-week__error {
+  margin: 0;
+  padding: 9px 11px;
+  border: 1px solid color-mix(in srgb, var(--nv-error) 30%, transparent);
+  border-radius: 8px;
+  background: var(--nv-error-soft);
+  color: var(--nv-error);
+  font-size: 12.5px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.nv-week__group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* La fecha funciona como identificador: mono, tabular y atenuada. */
+.nv-week__day {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--nv-muted);
+  font-family: var(--nv-mono);
+  font-size: 11px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+}
+
+.nv-week__tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nv-week__task {
+  position: relative;
+  margin: 0;
+  padding: 5px 8px 5px 18px;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--nv-text);
+  font-size: 12.5px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  transition: background-color 120ms ease;
+}
+
+.nv-week__task::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 0.72em;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--nv-border-strong);
+}
+
+.nv-week__task:hover {
+  background: var(--nv-soft);
+}

@@ -1,0 +1,32 @@
+{
+  "name": "better-home",
+  "version": "0.5.0",
+  "description": "Turn your vault into a customizable home dashboard with widgets, canvases, and Kanban boards.",
+  "main": "main.js",
+  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NecroBestia/BetterHome.git"
+  },
+  "homepage": "https://github.com/NecroBestia/BetterHome#readme",
+  "bugs": {
+    "url": "https://github.com/NecroBestia/BetterHome/issues"
+  },
+  "scripts": {
+    "dev": "node esbuild.config.mjs --watch",
+    "build": "node esbuild.config.mjs && node scripts/build-css.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "verify": "npm run typecheck && npm run test && npm run build",
+    "deploy": "node scripts/deploy.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.24.0",
+    "jsdom": "^25.0.0",
+    "obsidian": "^1.5.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}

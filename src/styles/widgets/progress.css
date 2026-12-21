@@ -1,0 +1,122 @@
+/* Necros Home — widget "Progreso de proyectos" (scope .necros-home). */
+
+.nv-projects-progress {
+  align-content: start;
+}
+
+.nv-progress__body {
+  min-inline-size: 0;
+}
+
+.nv-progress__list {
+  display: grid;
+  gap: 10px;
+}
+
+.nv-progress__card {
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--nv-border);
+  border-radius: 10px;
+  background: var(--nv-card-bg);
+  min-inline-size: 0;
+  transition: border-color 120ms ease;
+}
+
+.nv-progress__card:hover {
+  border-color: var(--nv-border-control);
+}
+
+.nv-progress__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  min-inline-size: 0;
+}
+
+.nv-progress__name {
+  margin: 0;
+  overflow: hidden;
+  color: var(--text-normal);
+  font-family: var(--font-interface, sans-serif);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nv-progress__percent {
+  flex: 0 0 auto;
+  color: var(--nv-secondary);
+  font-family: var(--font-monospace, monospace);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+
+.nv-progress__bar {
+  position: relative;
+  block-size: 6px;
+  border-radius: 999px;
+  background: var(--nv-divider);
+  overflow: hidden;
+}
+
+.nv-progress__fill {
+  display: block;
+  block-size: 100%;
+  border-radius: inherit;
+  background: var(--nv-attention);
+  transition: inline-size 200ms ease;
+}
+
+.nv-progress__fill[data-complete="true"] {
+  background: var(--nv-success, #8cbf95);
+}
+
+.nv-progress__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  color: var(--nv-secondary);
+  font-family: var(--font-interface, sans-serif);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.nv-progress__count {
+  font-variant-numeric: tabular-nums;
+}
+
+.nv-progress__overdue {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--nv-attention);
+  font-weight: 500;
+}
+
+.nv-progress__overdue::before {
+  content: "";
+  inline-size: 5px;
+  block-size: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+@media (pointer: fine) {
+  .nv-projects-progress .nv-header {
+    padding-block: 0 2px;
+  }
+
+  .nv-projects-progress .nv-progress__refresh {
+    min-block-size: 32px;
+    min-inline-size: 0;
+    padding: 4px 12px;
+    font-size: 12.5px;
+  }
+}

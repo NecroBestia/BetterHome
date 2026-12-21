@@ -1,0 +1,10 @@
+{
+  "id": "better-home",
+  "name": "BetterHome",
+  "version": "0.5.0",
+  "minAppVersion": "1.11.5",
+  "description": "Turn your vault into a customizable home dashboard with widgets, canvases, and Kanban boards.",
+  "author": "NecroBestia",
+  "authorUrl": "https://github.com/NecroBestia",
+  "isDesktopOnly": false
+}

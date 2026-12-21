@@ -1,0 +1,1049 @@
+/* Necros Home — tablero de tareas (scope .necros-home).
+   El runtime del tablero también se usa en embeds: sus 44 px táctiles se
+   conservan; la densidad vive en `.nv-tasks__board` y solo con `pointer: fine`.
+   La tipografía y los radios siguen el sistema de la home; el ámbar lo fuerza
+   el scope del plugin. */
+
+.necros-home {
+  /* Ojo: no redefinir --nv-border acá. --nv-rule deriva de --nv-border y
+     redefinir ambos en el mismo elemento crea un ciclo que anula los bordes. */
+  --nv-rule: var(--nv-border, color-mix(in srgb, var(--text-normal) 18%, transparent));
+  --nv-border-control: var(--nv-border-strong, var(--nv-rule));
+  --nv-control-bg: var(--nv-surface, transparent);
+  --nv-section-bg: var(--nv-surface-2, var(--background-secondary));
+  --nv-card-bg: color-mix(in srgb, var(--text-normal) 5%, var(--nv-surface, var(--background-secondary)));
+  --nv-action-bg: var(--nv-soft-hover, var(--background-modifier-hover));
+  --nv-secondary: var(--nv-muted, var(--text-muted));
+  --nv-placeholder: var(--nv-faint, var(--text-muted));
+  --nv-hover: color-mix(in srgb, var(--text-normal) 7%, transparent);
+  --nv-active: color-mix(in srgb, var(--interactive-accent) 14%, transparent);
+  --nv-selected: color-mix(in srgb, var(--interactive-accent) 12%, transparent);
+  --nv-project-selected: color-mix(in srgb, var(--text-normal) 8%, transparent);
+  --nv-attention: var(--nv-accent, var(--text-warning, var(--text-normal)));
+  --nv-divider: var(--nv-rule);
+  color: var(--text-normal);
+  font-family: var(--font-interface, var(--nv-font, sans-serif));
+  font-size: var(--font-text-size, 14px);
+  line-height: 1.55;
+  min-inline-size: 0;
+  container-type: inline-size;
+  container-name: necros-home;
+}
+.necros-home *, .necros-home *::before, .necros-home *::after { box-sizing: border-box; }
+.necros-home :is(button, input, select) {
+  font: inherit;
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  max-inline-size: 100%;
+  border-radius: 8px;
+  padding: 8px 12px;
+  color: var(--text-normal);
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease;
+}
+.necros-home button { appearance: none; cursor: pointer; max-inline-size: none; border: 1px solid transparent; background: transparent; background-image: none; box-shadow: none; white-space: nowrap; }
+.necros-home button:is(:hover, :active):not(:disabled),
+.necros-home button:disabled { appearance: none; border-color: transparent; background-image: none; box-shadow: none; }
+.necros-home :is(input, select) { border: 1px solid var(--nv-border-control); background: var(--nv-control-bg); }
+.necros-home button:hover:not(:disabled) { background: var(--nv-hover); }
+.necros-home button:active:not(:disabled) { background: var(--nv-active); }
+.necros-home :is(button, input, select):disabled {
+  cursor: not-allowed;
+  background: var(--nv-section-bg);
+  color: var(--text-muted);
+  border-color: var(--nv-border);
+}
+.necros-home .nv-primary:disabled {
+  background: var(--nv-control-bg);
+  color: var(--text-muted);
+  border-color: transparent;
+}
+.necros-home button:disabled { border-color: transparent; }
+.necros-home :is(button, input, select, a):focus-visible {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: 2px;
+}
+.necros-home .nv-primary {
+  background: var(--interactive-accent);
+  border-color: var(--interactive-accent);
+  color: var(--text-on-accent);
+  font-weight: 600;
+}
+.necros-home .nv-primary:hover:not(:disabled),
+.necros-home .nv-primary:active:not(:disabled) {
+  background: var(--interactive-accent-hover);
+  border-color: var(--interactive-accent-hover);
+  color: var(--text-on-accent);
+}
+.necros-home .nv-dialog {
+  color: var(--text-normal);
+  background: var(--nv-section-bg);
+  font: inherit;
+  border: 1px solid var(--nv-border);
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 20px 60px rgb(0 0 0 / 45%);
+  inline-size: min(36rem, calc(100% - 2rem));
+  max-inline-size: calc(100% - 2rem);
+  max-block-size: calc(100vh - 2rem);
+  max-block-size: calc(100dvh - 2rem);
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+}
+.necros-home .nv-dialog::backdrop { background: rgb(0 0 0 / 55%); }
+.necros-home .nv-dialog h2 { margin: 0 0 16px; font-size: 18px; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; }
+.necros-home .nv-form { display: grid; gap: 12px; min-inline-size: 0; }
+.necros-home .nv-form label { display: grid; gap: 6px; min-inline-size: 0; color: var(--nv-secondary); font-size: 12px; font-weight: 500; letter-spacing: 0; line-height: 1.4; text-transform: none; }
+.necros-home .nv-form :is(input, select, textarea) {
+  inline-size: 100%;
+  min-inline-size: 0;
+  color: var(--text-normal);
+  font-family: var(--font-interface, sans-serif);
+  font-size: 14px;
+  letter-spacing: normal;
+  line-height: 1.4;
+  text-transform: none;
+}
+.necros-home .nv-form input[readonly] { background: var(--nv-section-bg); color: var(--nv-secondary); }
+/* Interruptor del formulario (p. ej. "Completada"): reemplaza el checkbox
+   nativo que heredaba el ancho completo y la caja de los inputs de texto. */
+.necros-home .nv-form .nv-switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-block-size: 44px;
+  padding: 4px 2px;
+  color: var(--text-normal);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.4;
+  text-transform: none;
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+}
+.necros-home .nv-form .nv-switch:hover .nv-switch__track {
+  border-color: var(--nv-border-control);
+}
+.necros-home .nv-form .nv-switch__input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  min-inline-size: 0;
+  min-block-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+  clip-path: inset(50%);
+}
+.necros-home .nv-switch__track {
+  position: relative;
+  flex: 0 0 auto;
+  inline-size: 42px;
+  block-size: 24px;
+  border: 1px solid var(--nv-border-control);
+  border-radius: 999px;
+  background: var(--nv-section-bg);
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease;
+}
+.necros-home .nv-switch__track::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 2px;
+  inset-inline-start: 2px;
+  inline-size: 18px;
+  block-size: 18px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  transition:
+    transform 140ms ease,
+    background-color 120ms ease;
+}
+.necros-home .nv-switch__input:checked + .nv-switch__track {
+  background: color-mix(in srgb, var(--interactive-accent) 22%, transparent);
+  border-color: var(--interactive-accent);
+}
+.necros-home .nv-switch__input:checked + .nv-switch__track::after {
+  transform: translateX(18px);
+  background: var(--interactive-accent);
+}
+.necros-home .nv-switch__input:focus-visible + .nv-switch__track {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: 2px;
+}
+/* Selector de color del proyecto: muestra de colores sugeridos + color custom. */
+.necros-home .nv-form .nv-color-field {
+  display: grid;
+  gap: 6px;
+  min-inline-size: 0;
+  color: var(--nv-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.4;
+  text-transform: none;
+}
+.necros-home .nv-color-field__label { color: var(--nv-secondary); }
+.necros-home .nv-color-picker { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; min-inline-size: 0; }
+.necros-home .nv-color-picker__swatches { display: flex; flex-wrap: wrap; gap: 2px; }
+.necros-home .nv-color-picker__swatch {
+  position: relative;
+  inline-size: 44px;
+  block-size: 44px;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+}
+.necros-home .nv-color-picker__swatch:hover:not(:disabled),
+.necros-home .nv-color-picker__swatch[aria-pressed=true],
+.necros-home .nv-color-picker__swatch[aria-pressed=true]:hover:not(:disabled) {
+  background: transparent;
+}
+.necros-home .nv-color-picker__swatch::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  background: var(--nv-swatch-color, var(--nv-border-control));
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 22%);
+}
+.necros-home .nv-color-picker__swatch[aria-pressed=true]::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 2px solid var(--interactive-accent);
+  border-radius: 50%;
+}
+.necros-home .nv-color-picker__custom {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.necros-home .nv-form .nv-color-picker__input {
+  inline-size: 44px;
+  block-size: 44px;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  padding: 3px;
+  border: 1px solid var(--nv-border-control);
+  border-radius: 10px;
+  background: var(--nv-section-bg);
+  cursor: pointer;
+}
+.necros-home .nv-form .nv-color-picker__input::-webkit-color-swatch-wrapper { padding: 0; }
+.necros-home .nv-form .nv-color-picker__input::-webkit-color-swatch {
+  border: 0;
+  border-radius: 6px;
+}
+.necros-home .nv-color-picker__value {
+  color: var(--nv-secondary);
+  font-family: var(--font-monospace, monospace);
+  font-size: 12px;
+}
+.necros-home .nv-project-preview { display: grid; gap: 8px; min-inline-size: 0; }
+.necros-home .nv-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 8px; }
+.necros-home :is(.nv-help, .nv-destination) { color: var(--nv-secondary); margin: 0; overflow-wrap: anywhere; }
+.necros-home .nv-error { color: var(--nv-error, var(--text-error)); margin: 0; overflow-wrap: anywhere; }
+.necros-home [hidden] { display: none !important; }
+.necros-home { display: grid; gap: 12px; box-sizing: border-box; padding-inline: 16px; }
+.necros-home :is(h2, h3, p) { margin: 0; }
+.necros-home .nv-header { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px; padding-block: 0 2px; }
+.necros-home .nv-heading { display: flex; align-items: center; gap: 10px; color: var(--text-normal); font-family: var(--font-interface, sans-serif); font-size: 20px; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; }
+.necros-home .nv-heading::before {
+  content: "";
+  flex: 0 0 7px;
+  inline-size: 7px;
+  block-size: 7px;
+  border-radius: 50%;
+  background: var(--nv-accent, var(--interactive-accent));
+}
+.necros-home .nv-header-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; min-inline-size: 0; }
+.necros-home .nv-header-actions button:not(.nv-primary) { border-color: var(--nv-border); background: transparent; color: var(--nv-secondary); }
+.necros-home .nv-header-actions button:not(.nv-primary):hover:not(:disabled) { border-color: var(--nv-border-control); background: var(--nv-hover); color: var(--text-normal); }
+.necros-home :is(.nv-toolbar, .nv-card-actions, .nv-marks) { display: flex; flex-wrap: wrap; gap: 8px; }
+.necros-home button[aria-pressed=true] { background: var(--nv-selected); border-color: transparent; font-weight: 600; }
+.necros-home button[aria-pressed=true]:is(:hover, :active):not(:disabled) { background: var(--nv-selected); }
+.necros-home .nv-context-bar, .necros-home .nv-filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-inline-size: 0; }
+.necros-home :is(.nv-context-bar > .nv-toolbar, .nv-project-tabs) {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 4px;
+  min-inline-size: 0;
+  padding-block: 2px;
+  border-block-end: 0;
+}
+.necros-home .nv-context-bar > .nv-toolbar { flex: 0 1 auto; }
+.necros-home .nv-project-tabs {
+  flex: 1 0 100%;
+  max-inline-size: 100%;
+  gap: 2px;
+  padding-block: 2px;
+  border: 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.necros-home :is(.nv-context-bar > .nv-toolbar, .nv-project-tabs) button {
+  position: relative;
+  flex-shrink: 0;
+  padding-inline: 12px;
+  color: var(--nv-secondary);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  border: 0;
+  border-radius: 7px;
+  transition:
+    color 120ms ease,
+    background-color 120ms ease;
+  animation: none;
+}
+.necros-home :is(.nv-context-bar > .nv-toolbar, .nv-project-tabs) button:focus-visible { outline-offset: -1px; }
+.necros-home :is(.nv-context-bar > .nv-toolbar, .nv-project-tabs) button:hover:not(:disabled) { background: var(--nv-hover); color: var(--text-normal); }
+.necros-home :is(.nv-context-bar > .nv-toolbar, .nv-project-tabs) button[aria-pressed=true],
+.necros-home :is(.nv-context-bar > .nv-toolbar, .nv-project-tabs) button[aria-pressed=true]:is(:hover, :active):not(:disabled) {
+  color: var(--text-normal);
+  background: var(--nv-selected);
+  font-weight: 600;
+}
+.necros-home :is(.nv-context-bar > .nv-toolbar, .nv-project-tabs) button[aria-pressed=true]::after { content: none; }
+.necros-home .nv-project-tabs button {
+  min-block-size: 32px;
+  padding: 4px 11px;
+  border-radius: 7px;
+  color: var(--text-muted);
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 12.5px;
+}
+.necros-home .nv-project-tabs button[aria-pressed=true],
+.necros-home .nv-project-tabs button[aria-pressed=true]:is(:hover, :active):not(:disabled) {
+  background: var(--nv-project-selected);
+  color: var(--text-normal);
+  font-weight: 600;
+}
+.necros-home .nv-project-tabs button[aria-pressed=true]:not(:disabled) {
+  background: var(--nv-project-selected);
+}
+.necros-home .nv-project-tabs button[aria-pressed=true]::after { content: none; }
+@media (pointer: coarse) {
+  .necros-home .nv-project-tabs button { min-block-size: 44px; }
+}
+.necros-home .nv-filter-bar { padding-block: 2px 4px; }
+.necros-home .nv-filter-bar > .nv-toolbar { flex: 0 1 auto; gap: 6px; }
+.necros-home .nv-filter-bar button {
+  min-block-size: 32px;
+  padding: 4px 12px;
+  border: 1px solid var(--nv-border);
+  border-radius: 8px;
+  color: var(--nv-secondary);
+  font-size: 12.5px;
+}
+.necros-home .nv-filter-bar button:hover:not(:disabled) { border-color: var(--nv-border-control); color: var(--text-normal); }
+.necros-home .nv-filter-bar button[aria-pressed=true],
+.necros-home .nv-filter-bar button[aria-pressed=true]:is(:hover, :active):not(:disabled) {
+  background: var(--nv-project-selected);
+  border-color: color-mix(in srgb, var(--interactive-accent) 42%, transparent);
+  color: var(--text-normal);
+}
+.necros-home .nv-filter-bar button:disabled { display: none; }
+@media (pointer: coarse) {
+  .necros-home .nv-filter-bar button { min-block-size: 44px; }
+}
+.necros-home .nv-summary { color: var(--text-muted); font-size: 12px; margin-inline-start: auto; }
+.necros-home .nv-drag-status {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.necros-home .nv-diagnostics { display: grid; gap: 8px; }
+.necros-home .nv-results { min-inline-size: 0; }
+.necros-home :is(.nv-today, .nv-column) { display: grid; gap: 10px; min-inline-size: 0; align-content: start; }
+.necros-home .necros-kanban {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(17rem, 21rem);
+  gap: 16px;
+  align-items: stretch;
+  min-inline-size: 0;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: inline proximity;
+  border: 0;
+  padding-block: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.necros-home .nv-column {
+  scroll-snap-align: start;
+  padding: 2px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.necros-home .nv-column + .nv-column { border-inline-start: 0; }
+.necros-home .nv-column-heading { position: relative; font-family: var(--font-interface, sans-serif); font-size: 12.5px; font-weight: 600; line-height: 1.4; letter-spacing: 0; text-transform: none; color: var(--text-muted); padding-block-end: 8px; border: 0; border-block-end: 1px solid var(--nv-divider); }
+.necros-home .nv-column-head { display: flex; align-items: center; gap: 6px; padding-block-end: 8px; border-block-end: 1px solid var(--nv-divider); }
+.necros-home .nv-column-head .nv-column-heading { flex: 1 1 auto; min-inline-size: 0; padding-block-end: 0; border-block-end: 0; }
+.necros-home .nv-hide-col {
+  flex: 0 0 auto;
+  inline-size: 24px;
+  block-size: 24px;
+  min-inline-size: 0;
+  min-block-size: 0;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--nv-secondary);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+.necros-home .nv-hide-col:hover:not(:disabled) { border-color: var(--nv-border); background: var(--nv-hover); color: var(--text-normal); }
+.necros-home .nv-hidden-cols { flex: 0 1 auto; }
+.necros-home .nv-hidden-cols button { min-block-size: 32px; padding: 4px 10px; font-size: 12px; }
+.necros-home .nv-column[data-drop-target="true"] .nv-column-heading { color: var(--interactive-accent); }
+.necros-home .nv-column[data-drop-target="true"] .nv-column-heading::after { content: ""; position: absolute; inset-inline: 0; inset-block-end: 0; block-size: 1px; background: currentColor; }
+.necros-home .nv-column:has(> .nv-empty-column) .nv-column-heading { color: var(--text-faint); font-weight: 500; }
+.necros-home .nv-task { display: grid; gap: 8px; padding: 12px; border: 1px solid var(--nv-border); border-radius: 10px; background: var(--nv-card-bg); box-shadow: none; min-inline-size: 0; align-content: start; transition: border-color 120ms ease, background-color 120ms ease; }
+.necros-home .nv-task:hover { border-color: var(--nv-border-control); }
+.necros-home .nv-task[data-drag-enabled="true"] { cursor: grab; }
+.necros-home .nv-task[data-dragging="true"] { opacity: 0.45; cursor: grabbing; }
+.necros-home .nv-task[data-task-status="Done"] .nv-task-title { color: var(--text-muted); }
+.necros-home .nv-task[data-task-status="Done"] .nv-task-title::before { content: "✓"; margin-inline-end: 6px; color: var(--nv-success, #8cbf95); font-weight: 500; }
+.nv-drag-layer.necros-home {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  pointer-events: none;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  background: transparent;
+  container: none / normal;
+  transition: none;
+}
+.necros-home .nv-drag-ghost {
+  position: fixed;
+  pointer-events: none;
+  opacity: 0.9;
+  cursor: grabbing;
+  box-shadow: 0 16px 36px rgb(0 0 0 / 40%);
+  border-radius: 10px;
+  background-image: none;
+  backdrop-filter: none;
+  transition: none;
+  animation: none;
+}
+.necros-home .nv-task-compact { display: flex; flex-direction: column; gap: 6px; min-block-size: 0; min-inline-size: 0; }
+.necros-home .nv-task-primary-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-block-start: auto; padding-block-start: 10px; border-block-start: 1px solid var(--nv-rule); }
+.necros-home .nv-task-primary-actions > button { min-inline-size: 0; padding-inline: 8px; font-size: 12px; border-radius: 7px; }
+.necros-home .nv-task-primary-actions > button:not(.nv-completion-toggle) { border-color: var(--nv-border); color: var(--text-muted); }
+.necros-home .nv-task-primary-actions > button:not(.nv-completion-toggle):hover:not(:disabled) { border-color: var(--nv-border-control); color: var(--text-normal); }
+.necros-home .nv-task-primary-actions .nv-completion-toggle,
+.necros-home .nv-task-primary-actions .nv-completion-toggle:is(:hover, :active):not(:disabled) {
+  background: color-mix(in srgb, var(--interactive-accent) 10%, transparent);
+  border-color: color-mix(in srgb, var(--interactive-accent) 20%, transparent);
+  color: var(--interactive-accent);
+  font-weight: 600;
+}
+.necros-home .nv-task-primary-actions .nv-completion-toggle:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--interactive-accent) 15%, transparent);
+  border-color: color-mix(in srgb, var(--interactive-accent) 32%, transparent);
+  color: var(--interactive-accent-hover);
+}
+.necros-home .nv-task-primary-actions .nv-completion-toggle:disabled {
+  background: var(--nv-section-bg);
+  border-color: transparent;
+  color: var(--text-muted);
+}
+.necros-home .nv-task-details { display: grid; gap: 8px; padding: 12px; border: 1px solid var(--nv-rule); border-radius: 10px; background: var(--nv-section-bg); min-inline-size: 0; }
+.necros-home .nv-task-title { color: var(--text-normal); font-family: var(--font-interface, sans-serif); font-size: 15px; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+.necros-home :is(.nv-task-meta, .nv-source) { color: var(--text-muted); font-family: var(--font-interface, sans-serif); font-size: 12px; line-height: 1.45; overflow-wrap: anywhere; }
+.necros-home .nv-marks { gap: 10px; font-size: 12px; line-height: 1.4; }
+.necros-home :is(.nv-priority, .nv-attention) { display: inline-flex; align-items: center; gap: 6px; background: transparent; border: 0; padding: 0; font-weight: 500; }
+.necros-home .nv-priority { color: var(--text-muted); }
+.necros-home .nv-priority[data-priority="high"], .necros-home .nv-attention { color: var(--nv-attention); }
+.necros-home .nv-priority[data-priority="low"] { color: var(--text-faint); }
+.necros-home :is(.nv-priority, .nv-attention)::before { content: ""; inline-size: 5px; block-size: 5px; flex: 0 0 auto; border-radius: 50%; background: currentColor; }
+.necros-home input::placeholder { color: var(--nv-placeholder); opacity: 1; }
+.necros-home .nv-task select { inline-size: 100%; min-inline-size: 0; }
+.necros-home .nv-urgency-toggle { min-inline-size: 9rem; }
+.necros-home .nv-completion-toggle { min-inline-size: 0; }
+.necros-home .nv-empty { padding-block: 16px; }
+.necros-home .nv-empty-column { align-self: start; color: var(--text-muted); font-size: 12px; letter-spacing: 0; line-height: 1.5; text-transform: none; padding-block: 4px; border: 0; background: transparent; }
+.necros-home .nv-home-note { margin-block-start: 4px; color: var(--text-muted); font-size: 12px; background: transparent; border: 0; box-shadow: none; }
+@container necros-home (max-width: 40rem) {
+  .necros-home .nv-header { grid-template-columns: minmax(0, 1fr); }
+  .necros-home .nv-header-actions { justify-content: flex-start; }
+  .necros-home .nv-summary { flex-basis: 100%; margin-inline-start: 0; }
+}
+@container necros-home (min-width: 64rem) {
+  .necros-home .necros-kanban {
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    overflow-x: visible;
+  }
+}
+
+/* Chrome del accesorio. El tablero del runtime crea su propio `.necros-home`
+   dentro de `.nv-tasks__board`; estas reglas no dependen de él para que el
+   shell del canvas no herede los resets del tablero. */
+.nv-tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+  min-height: 0;
+  min-inline-size: 0;
+}
+.nv-tasks__controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.nv-tasks__writes-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  padding: 6px 10px;
+  border: 1px solid var(--nv-border-soft);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--nv-muted, var(--text-muted));
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.35;
+  text-transform: none;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease;
+}
+.nv-tasks__writes-toggle::before {
+  content: "";
+  flex: 0 0 6px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-faint);
+  transition: background-color 120ms ease, box-shadow 120ms ease;
+}
+.nv-tasks__writes-toggle:hover {
+  border-color: var(--nv-border);
+  background: var(--nv-soft);
+  color: var(--text-normal);
+}
+.nv-tasks__writes-toggle[aria-pressed="true"] {
+  border-color: var(--nv-border-strong, var(--text-muted));
+  background: var(--nv-soft, color-mix(in srgb, var(--text-normal) 5%, transparent));
+  color: var(--text-normal);
+}
+.nv-tasks__writes-toggle[aria-pressed="true"]::before {
+  background: var(--interactive-accent);
+  box-shadow: 0 0 0 3px var(--nv-accent-soft, transparent);
+}
+.nv-tasks__writes-toggle:focus-visible {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: 2px;
+}
+.nv-tasks__board {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  min-block-size: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+/* El contenedor del tablero comparte la clase raíz para que los diálogos que el
+   runtime agrega como hijos directos hereden sus estilos. No debe aportar el
+   layout ni el padding de la raíz del board. */
+.nv-tasks__board.necros-home {
+  display: block;
+  gap: 0;
+  padding-inline: 0;
+}
+/* El board ya trae su padding; dentro del frame el body aporta el margen. */
+.nv-tasks__board > .necros-home {
+  padding-inline: 0;
+  min-inline-size: 0;
+}
+.nv-tasks__diagnostics {
+  margin-block-start: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--nv-border-soft);
+  color: var(--nv-muted, var(--text-muted));
+  font-family: var(--nv-mono);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.nv-tasks__diagnostics-summary {
+  cursor: pointer;
+  color: var(--nv-muted, var(--text-muted));
+  font-family: var(--nv-font);
+  font-size: 11.5px;
+  letter-spacing: 0;
+  text-transform: none;
+  transition: color 120ms ease;
+}
+.nv-tasks__diagnostics-summary:hover {
+  color: var(--text-normal);
+}
+.nv-tasks__diagnostics-empty,
+.nv-tasks__diagnostics-item {
+  margin: 5px 0;
+  overflow-wrap: anywhere;
+}
+.nv-tasks__diagnostics-list {
+  margin: 5px 0;
+  padding-inline-start: 16px;
+}
+.nv-tasks__board .nv-widget-error {
+  margin-block: 8px;
+}
+
+/* Densidad del tablero dentro del canvas. En embeds y en touch se conservan
+   los controles de 44 px del runtime. */
+@media (pointer: fine) {
+  .nv-tasks__board .necros-home {
+    font-size: 13.5px;
+  }
+  .nv-tasks__board .necros-home :is(button, input, select) {
+    min-block-size: 32px;
+    min-inline-size: 32px;
+    padding: 5px 10px;
+  }
+  .nv-tasks__board .necros-home .nv-header {
+    gap: 12px;
+  }
+  .nv-tasks__board .necros-home .nv-header-actions {
+    gap: 8px;
+  }
+  .nv-tasks__board .necros-home .nv-heading {
+    font-size: 17px;
+  }
+  .nv-tasks__board .necros-home .nv-context-bar,
+  .nv-tasks__board .necros-home .nv-filter-bar {
+    gap: 4px 8px;
+  }
+  .nv-tasks__board .necros-home .nv-project-tabs button {
+    min-block-size: 30px;
+    padding: 3px 10px;
+  }
+  .nv-tasks__board .necros-home .nv-column {
+    padding: 2px;
+  }
+  .nv-tasks__board .necros-home .nv-column-heading {
+    padding-block-end: 7px;
+    font-size: 12.5px;
+  }
+  .nv-tasks__board .necros-home .nv-task {
+    gap: 7px;
+    padding: 11px;
+  }
+  .nv-tasks__board .necros-home .nv-task-title {
+    font-size: 13.5px;
+  }
+  .nv-tasks__board .necros-home :is(.nv-task-meta, .nv-source, .nv-marks) {
+    font-size: 11.5px;
+  }
+  .nv-tasks__board .necros-home .nv-task-primary-actions {
+    gap: 5px;
+    padding-block-start: 9px;
+  }
+  .nv-tasks__board .necros-home .nv-task-primary-actions > button {
+    font-size: 12px;
+  }
+}
+
+/* Tablero Kanban de Vikunja: reutiliza las clases del tablero local
+   (`.necros-home`, `.necros-kanban`, `.nv-task`, `.nv-dialog`, `.nv-form`);
+   acá solo van los ajustes propios del widget. */
+/* Tabs de proyecto de Vikunja: color del proyecto en el borde. Solo aplica
+   a las tabs de proyecto (`data-nv-vikunja-project`), no al botón `+` ni a
+   las tabs del tablero de tareas local. El borde mide siempre 3px; el estado
+   seleccionado colorea los cuatro lados y suma un anillo de 1px. */
+.necros-home .nv-project-tabs button[data-nv-project-tab],
+.necros-home.nv-vikunja .nv-project-tabs button[data-nv-vikunja-project] {
+  border: 3px solid transparent;
+  border-bottom-color: var(--nv-project-color, var(--nv-border-control));
+  border-radius: 8px;
+  padding: 3px 11px;
+  transition:
+    color 120ms ease,
+    background-color 120ms ease,
+    border-color 120ms ease,
+    box-shadow 120ms ease;
+}
+.necros-home .nv-project-tabs button[data-nv-project-tab][aria-pressed="true"],
+.necros-home .nv-project-tabs button[data-nv-project-tab][aria-pressed="true"]:is(:hover, :active):not(:disabled),
+.necros-home.nv-vikunja .nv-project-tabs button[data-nv-vikunja-project][aria-pressed="true"],
+.necros-home.nv-vikunja .nv-project-tabs button[data-nv-vikunja-project][aria-pressed="true"]:is(:hover, :active):not(:disabled) {
+  border-color: var(--nv-project-color, var(--nv-border-control));
+  box-shadow: 0 0 0 1px var(--nv-project-color, var(--nv-border-control));
+}
+.nv-vikunja .nv-project-tabs__add {
+  min-inline-size: 32px;
+  padding-inline: 8px;
+  color: var(--nv-secondary);
+  font-weight: 600;
+}
+.nv-vikunja .nv-project-tabs__add:hover:not(:disabled) {
+  color: var(--text-normal);
+}
+/* En pantallas anchas la grilla local fija 4 columnas; Vikunja usa solo las
+   columnas visibles (1 = ancho completo, 2 = mitad y mitad, etc.). */
+@container necros-home (min-width: 64rem) {
+  .nv-vikunja .necros-kanban {
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    grid-template-columns: repeat(var(--nv-vikunja-cols, 4), minmax(0, 1fr));
+    overflow-x: visible;
+  }
+}
+
+/* Encabezado de columna con botón para ocultarla. */
+.nv-vikunja .nv-vikunja__column-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-block-end: 8px;
+  border-block-end: 1px solid var(--nv-divider);
+}
+.nv-vikunja .nv-vikunja__column-head .nv-column-heading {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  padding-block-end: 0;
+  border-block-end: 0;
+}
+.nv-vikunja .nv-vikunja__hide-col {
+  flex: 0 0 auto;
+  inline-size: 24px;
+  block-size: 24px;
+  min-inline-size: 0;
+  min-block-size: 0;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--nv-secondary);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+.nv-vikunja .nv-vikunja__hide-col:hover {
+  border-color: var(--nv-border);
+  background: var(--nv-hover);
+  color: var(--text-normal);
+}
+.nv-vikunja .nv-vikunja__hidden-cols {
+  flex: 0 1 auto;
+}
+.nv-vikunja .nv-vikunja__hidden-cols button {
+  min-block-size: 32px;
+  padding: 4px 10px;
+  font-size: 12px;
+}
+.nv-vikunja .nv-vikunja__open-project {
+  min-inline-size: 0;
+  padding-inline: 8px;
+  font-size: 12px;
+  border-radius: 7px;
+  border-color: var(--nv-border);
+  color: var(--nv-muted);
+}
+.nv-vikunja .nv-vikunja__open-project:hover:not(:disabled) {
+  border-color: var(--nv-border-control);
+  color: var(--text-normal);
+}
+
+.nv-vikunja .nv-vikunja__status {
+  align-self: center;
+  padding: 2px 8px;
+  border: 1px solid var(--nv-border);
+  border-radius: 999px;
+  color: var(--nv-secondary);
+  font-family: var(--font-interface, sans-serif);
+  font-size: 11.5px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.nv-vikunja .nv-vikunja__status[data-offline="true"] {
+  border-color: color-mix(in srgb, var(--nv-attention, #d9a55a) 45%, transparent);
+  color: var(--nv-attention, #d9a55a);
+}
+.nv-vikunja .nv-vikunja__add-btn {
+  min-block-size: 34px;
+  padding: 4px 10px;
+  border: 1px dashed var(--nv-border);
+  border-radius: 8px;
+  color: var(--nv-secondary);
+  font-size: 12.5px;
+  text-align: center;
+}
+.nv-vikunja .nv-vikunja__add-btn:hover:not(:disabled) {
+  border-color: var(--nv-border-control);
+  color: var(--text-normal);
+}
+.nv-vikunja .nv-vikunja__edit {
+  min-inline-size: 0;
+  padding-inline: 8px;
+  font-size: 12px;
+  border-radius: 7px;
+  border-color: var(--nv-border);
+  color: var(--text-muted);
+}
+.nv-vikunja .nv-vikunja__edit:hover:not(:disabled) {
+  border-color: var(--nv-border-control);
+  color: var(--text-normal);
+}
+.nv-vikunja .nv-vikunja__danger {
+  border: 1px solid var(--nv-error, var(--text-error));
+  color: var(--nv-error, var(--text-error));
+}
+.nv-vikunja .nv-vikunja__danger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--text-error) 12%, transparent);
+}
+.nv-vikunja .nv-form textarea {
+  min-block-size: 88px;
+  resize: vertical;
+}
+
+/* --- Look de referencia del Kanban -----------------------------------------
+   Todo scoped a `.nv-tasks__board` (el widget en el canvas): embeds y touch
+   conservan su densidad. Aplica al tablero local y al de Vikunja porque
+   comparten clases. */
+.nv-tasks__board > .necros-home {
+  --nv-icon-plus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 2.5v11M2.5 8h11' stroke='%23000' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+  --nv-icon-refresh: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13.5 8a5.5 5.5 0 1 1-1.7-4'/%3E%3Cpath d='M13.5 2.5V5H11'/%3E%3C/svg%3E");
+  --nv-icon-note: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.4' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M3.5 2h6l3 3v9h-9z'/%3E%3Cpath d='M9.5 2v3h3'/%3E%3Cpath d='M5.5 8h5M5.5 10.5h5'/%3E%3C/svg%3E");
+  gap: 10px;
+}
+
+/* Header: título compacto y acciones con icono (más / refrescar). */
+.nv-tasks__board .necros-home .nv-heading {
+  font-size: 18px;
+  gap: 8px;
+}
+.nv-tasks__board .necros-home .nv-header-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 4px;
+}
+.nv-tasks__board .necros-home .nv-header-actions button::before {
+  content: "";
+  flex: 0 0 auto;
+  inline-size: 14px;
+  block-size: 14px;
+  background-color: currentColor;
+  -webkit-mask: var(--nv-icon-plus) center / contain no-repeat;
+  mask: var(--nv-icon-plus) center / contain no-repeat;
+}
+.nv-tasks__board .necros-home .nv-header-actions button:nth-last-child(1)::before {
+  -webkit-mask-image: var(--nv-icon-refresh);
+  mask-image: var(--nv-icon-refresh);
+}
+.nv-tasks__board .necros-home .nv-header-actions button:not(.nv-primary) {
+  border-color: var(--nv-border-soft);
+  background: var(--nv-overlay, var(--nv-control-bg));
+  color: var(--text-normal);
+}
+.nv-tasks__board .necros-home .nv-header-actions button:not(.nv-primary):hover:not(:disabled) {
+  border-color: var(--nv-border);
+  background: var(--nv-section-bg);
+}
+.nv-tasks__board .necros-home .nv-header-actions .nv-primary {
+  min-block-size: 34px;
+  padding: 6px 14px;
+  font-size: 13px;
+}
+
+/* Tabs de vista (Hoy/Proyecto/Global): texto; la activa es una caja sutil. */
+.nv-tasks__board .necros-home .nv-context-bar > .nv-toolbar button {
+  min-block-size: 30px;
+  padding: 4px 12px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--nv-secondary);
+  font-size: 13px;
+  font-weight: 500;
+}
+.nv-tasks__board .necros-home .nv-context-bar > .nv-toolbar button:hover:not(:disabled) {
+  background: var(--nv-hover);
+  color: var(--text-normal);
+}
+.nv-tasks__board .necros-home .nv-context-bar > .nv-toolbar button[aria-pressed="true"],
+.nv-tasks__board .necros-home .nv-context-bar > .nv-toolbar button[aria-pressed="true"]:is(:hover, :active):not(:disabled) {
+  background: var(--nv-project-selected);
+  color: var(--text-normal);
+  font-weight: 500;
+}
+
+/* Chips de proyecto: barra inferior con el color del proyecto; el activo
+   suma el contorno del color. */
+.nv-tasks__board .necros-home .nv-project-tabs button[data-nv-vikunja-project],
+.nv-tasks__board .necros-home .nv-project-tabs button[data-nv-project-tab] {
+  min-block-size: 30px;
+  padding: 4px 10px;
+  border: 1px solid transparent;
+  border-block-end: 2px solid var(--nv-project-color, var(--nv-border-strong));
+  border-radius: 4px 4px 0 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--nv-secondary);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.nv-tasks__board .necros-home .nv-project-tabs button[data-nv-vikunja-project]:hover:not(:disabled),
+.nv-tasks__board .necros-home .nv-project-tabs button[data-nv-project-tab]:hover:not(:disabled) {
+  background: var(--nv-hover);
+  color: var(--text-normal);
+}
+.nv-tasks__board .necros-home .nv-project-tabs button[data-nv-vikunja-project][aria-pressed="true"],
+.nv-tasks__board .necros-home .nv-project-tabs button[data-nv-vikunja-project][aria-pressed="true"]:is(:hover, :active):not(:disabled),
+.nv-tasks__board .necros-home .nv-project-tabs button[data-nv-project-tab][aria-pressed="true"],
+.nv-tasks__board .necros-home .nv-project-tabs button[data-nv-project-tab][aria-pressed="true"]:is(:hover, :active):not(:disabled) {
+  border-color: var(--nv-project-color, var(--nv-border-strong));
+  border-block-end-width: 2px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--nv-project-color, var(--nv-border-strong)) 12%, transparent);
+  color: var(--text-normal);
+  font-weight: 500;
+}
+.nv-tasks__board .necros-home .nv-project-tabs .nv-project-tabs__add {
+  min-block-size: 30px;
+  inline-size: 30px;
+  min-inline-size: 30px;
+  padding: 0;
+  border: 1px solid var(--nv-border-soft);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--nv-secondary);
+  font-size: 16px;
+  line-height: 1;
+}
+
+/* Filtros (Urgente/Atrasada/Mostrar columna): botones chicos con borde. */
+.nv-tasks__board .necros-home .nv-filter-bar button {
+  min-block-size: 32px;
+  padding: 4px 12px;
+  border: 1px solid var(--nv-border-soft);
+  border-radius: 4px;
+  background: var(--nv-overlay, transparent);
+  color: var(--nv-secondary);
+  font-size: 12.5px;
+}
+.nv-tasks__board .necros-home .nv-filter-bar button:hover:not(:disabled) {
+  border-color: var(--nv-border);
+  color: var(--text-normal);
+}
+.nv-tasks__board .necros-home .nv-filter-bar button[aria-pressed="true"],
+.nv-tasks__board .necros-home .nv-filter-bar button[aria-pressed="true"]:is(:hover, :active):not(:disabled) {
+  border-color: color-mix(in srgb, var(--interactive-accent) 45%, transparent);
+  background: var(--nv-accent-soft, var(--nv-selected));
+  color: var(--text-normal);
+}
+
+/* Columnas como tarjetas: borde, radio y superficie propia. */
+.nv-tasks__board .necros-home .nv-column {
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--nv-border);
+  border-radius: 4px;
+  background: var(--nv-section-bg);
+}
+/* Encabezado de columna sin divisor: "ToDo (0)" + − en la misma línea. */
+.nv-tasks__board .necros-home .nv-column-head,
+.nv-tasks__board .necros-home .nv-vikunja__column-head {
+  padding-block-end: 0;
+  border-block-end: 0;
+}
+.nv-tasks__board .necros-home .nv-column-heading {
+  padding-block-end: 0;
+  border-block-end: 0;
+  color: var(--text-normal);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.nv-tasks__board .necros-home :is(.nv-hide-col, .nv-vikunja__hide-col) {
+  border-radius: 4px;
+}
+.nv-tasks__board .necros-home .nv-column:has(> .nv-empty-column) .nv-column-heading {
+  color: var(--text-normal);
+  font-weight: 600;
+}
+
+/* Estado vacío y alta de tarea dentro de la columna. */
+.nv-tasks__board .necros-home .nv-empty-column {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 2px 6px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+.nv-tasks__board .necros-home .nv-empty-column::before {
+  content: "";
+  flex: 0 0 auto;
+  inline-size: 14px;
+  block-size: 14px;
+  background-color: currentColor;
+  -webkit-mask: var(--nv-icon-note) center / contain no-repeat;
+  mask: var(--nv-icon-note) center / contain no-repeat;
+}
+.nv-tasks__board .necros-home .nv-vikunja__add-btn {
+  inline-size: 100%;
+  min-block-size: 36px;
+  padding: 6px 10px;
+  border: 1px dashed var(--nv-border-strong, var(--nv-border));
+  border-radius: 4px;
+  background: transparent;
+  color: var(--nv-secondary);
+  font-size: 13px;
+  text-align: center;
+}
+.nv-tasks__board .necros-home .nv-vikunja__add-btn:hover:not(:disabled) {
+  border-color: var(--interactive-accent);
+  background: var(--nv-accent-soft, var(--nv-selected));
+  color: var(--interactive-accent);
+}
+
+/* Tarjetas de tarea: borde suave sobre la superficie de la columna. */
+.nv-tasks__board .necros-home .nv-task {
+  border-color: var(--nv-border-soft);
+  border-radius: 4px;
+  background: var(--nv-card-bg);
+}
+
+/* Escritura activa: píldora con acento, como el badge de la referencia.
+   El toggle vive en el chrome del widget, fuera de `.necros-home`. */
+.nv-tasks > .nv-tasks__controls .nv-tasks__writes-toggle {
+  border-radius: 4px;
+}
+.nv-tasks > .nv-tasks__controls .nv-tasks__writes-toggle[aria-pressed="true"] {
+  border-color: var(--nv-border-strong);
+  background: transparent;
+  color: var(--text-normal);
+}

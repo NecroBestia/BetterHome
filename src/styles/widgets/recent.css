@@ -1,0 +1,103 @@
+/* Necros Home — accesorio "Archivos recientes".
+   Filas planas con un punto de estado: el ámbar marca el archivo abierto. */
+
+.nv-recent {
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.nv-recent__list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nv-recent__item {
+  margin: 0;
+  padding: 0;
+}
+
+.nv-recent__link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  cursor: pointer;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--nv-text);
+  font: inherit;
+  font-size: 12.5px;
+  line-height: 1.5;
+  text-align: left;
+  padding: 6px 8px;
+  transition: background-color 120ms ease;
+}
+
+.nv-recent__link:hover {
+  background: var(--nv-soft-hover);
+}
+
+.nv-recent__link:focus-visible {
+  outline: 2px solid var(--nv-accent);
+  outline-offset: -2px;
+}
+
+/* Marca de estado: un punto, no una píldora. */
+.nv-recent__dot {
+  flex: 0 0 6px;
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--nv-border-strong);
+  border-radius: 50%;
+  transition:
+    border-color 120ms ease,
+    background-color 120ms ease,
+    box-shadow 120ms ease;
+}
+
+.nv-recent__dot--open {
+  border-color: var(--nv-accent);
+  background: var(--nv-accent);
+  box-shadow: 0 0 0 3px var(--nv-accent-soft);
+}
+
+.nv-recent__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nv-recent__path {
+  margin-inline-start: auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--nv-muted);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+@media (pointer: coarse) {
+  .nv-recent__link {
+    min-height: 44px;
+    padding-block: 10px;
+  }
+}
+
+/* Reset de botón del tema para las filas de recientes. */
+.necros-home-view .nv-recent button.nv-recent__link {
+  border: 0;
+  background: transparent;
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+  justify-content: flex-start;
+  text-align: left;
+}
