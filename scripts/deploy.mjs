@@ -1,6 +1,6 @@
 import { copyFileSync, existsSync, mkdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { fileURLToPath } from "node:url";
 
 const projectRoot = dirname(dirname(fileURLToPath(import.meta.url)));
 const ARTIFACTS = ["main.js", "manifest.json", "styles.css"];
@@ -68,7 +68,17 @@ export function deploy({
   return dest;
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+function isMainModule() {
+  const entry = process.argv[1];
+  if (!entry) return false;
+  const left = resolve(entry);
+  const right = resolve(fileURLToPath(import.meta.url));
+  return process.platform === "win32"
+    ? left.toLowerCase() === right.toLowerCase()
+    : left === right;
+}
+
+if (isMainModule()) {
   try {
     console.log(`Deployado a ${deploy()}`);
   } catch (error) {

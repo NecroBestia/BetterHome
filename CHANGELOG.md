@@ -21,6 +21,11 @@ Primera versión pública como **BetterHome** (antes Necros Home).
   attestation (`.github/workflows/release.yml`), `docs/PUBLISHING.md` con el
   checklist de envío y metadatos de manifest listos (`id: better-home`,
   `authorUrl`, `minAppVersion: 1.11.5`).
+- **Instalador agnóstico del sistema operativo**: `scripts/install.mjs`
+  (Windows, macOS y Linux, solo Node.js) instala el plugin en el vault usando
+  artefactos locales o descargando el release de GitHub; soporta `--version`,
+  `--from-release`, `BETTERHOME_VAULT` y rutas con espacios o `~`. CI de
+  verificación corre en Ubuntu, macOS y Windows.
 
 ### Cambiado
 

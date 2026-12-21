@@ -4,11 +4,11 @@ Checklist para probar el plugin en un vault real. No incluye secretos ni datos
 personales: reemplazá `<Vault>` por la ruta de tu vault y usá notas de prueba.
 
 Antes de empezar: usar Obsidian 1.11.5+ (necesario para el almacén seguro de
-secretos), hacer un backup del vault y ejecutar
-`nix-shell --run 'npm run build'`; deployar con
-`BETTERHOME_VAULT=<Vault> nix-shell --run 'npm run deploy'` (o `npm run deploy -- <Vault>`),
-que copia `main.js`, `manifest.json` y `styles.css` en
-`<Vault>/.obsidian/plugins/better-home/`.
+secretos), hacer un backup del vault y ejecutar `npm run build`; instalar con
+`npm run install-plugin -- "<Vault>"` o `npm run deploy -- "<Vault>"` (también
+`BETTERHOME_VAULT=<Vault> npm run deploy`; en NixOS podés prefijar con
+`nix-shell --run '...'`). Copian `main.js`, `manifest.json` y `styles.css` en
+`<Vault>/.obsidian/plugins/better-home/` en cualquier sistema operativo.
 
 ## Vault limpio (onboarding)
 

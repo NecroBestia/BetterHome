@@ -49,11 +49,31 @@ Desktop is the primary target.
 Settings → **Community plugins** → **Browse** → search for **BetterHome** →
 Install → Enable.
 
-### Manual installation
+### Cross-platform installer (Windows, macOS, Linux)
+
+With Node.js 18+ installed (no shell, nix or OS-specific tools needed):
+
+```bash
+node scripts/install.mjs "<Vault path>"
+# or, from the repository:
+npm run install-plugin -- "<Vault path>"
+```
+
+The installer uses local build artifacts (`main.js`, `manifest.json`,
+`styles.css`) when available and otherwise downloads them from the latest
+GitHub release. Options: `--version 0.5.0` installs a specific release,
+`--from-release` forces downloading. The vault can also be passed with
+`BETTERHOME_VAULT` (or legacy `NECROS_VAULT`). Quotes and `~` are handled, and
+paths with spaces work on every platform. It creates
+`<Vault>/.obsidian/plugins/better-home/` (`<Vault>\.obsidian\plugins\better-home`
+on Windows) and never touches an existing `data.json` or vault notes.
+
+### Manual installation (any OS)
 
 1. Download `main.js`, `manifest.json` and `styles.css` from the latest GitHub
    release.
-2. Copy them into `<Vault>/.obsidian/plugins/better-home/`.
+2. Copy them into `.obsidian/plugins/better-home/` inside your vault folder
+   (on Windows: `.obsidian\plugins\better-home`).
 3. Reload Obsidian and enable **BetterHome** in Settings → Community plugins.
 
 ## Getting started
@@ -189,19 +209,23 @@ Settings → BetterHome is organized into **General**, **Scheme** (Esquema),
 
 ## Development
 
-Requires Node.js 22 (`nix-shell` provides it in the original environment).
+Requires Node.js 22+ (or Nix: `shell.nix` provides it, so on NixOS you can
+prefix the commands with `nix-shell --run '...'`). All commands work the same on
+Windows, macOS and Linux.
 
 ```bash
-nix-shell --run 'npm ci'            # install dependencies
-nix-shell --run 'npm run verify'    # typecheck + vitest + build
-nix-shell --run 'npm run build'     # generates main.js and styles.css
-nix-shell --run 'npm run deploy -- <Vault>'            # copy artifacts to a vault
-BETTERHOME_VAULT=<Vault> nix-shell --run 'npm run deploy'
+npm ci                              # install dependencies
+npm run verify                      # typecheck + vitest + build
+npm run build                       # generates main.js and styles.css
+npm run install-plugin -- "<Vault>" # cross-platform installer
+npm run deploy -- "<Vault>"         # copy built artifacts to a vault
+BETTERHOME_VAULT="<Vault>" npm run deploy
 ```
 
-`deploy` copies `main.js`, `manifest.json` and `styles.css` to
-`<Vault>/.obsidian/plugins/<manifest.id>/`. It requires an explicit vault path
-or `BETTERHOME_VAULT` (`NECROS_VAULT` is accepted as a legacy alias).
+`install-plugin` and `deploy` copy `main.js`, `manifest.json` and `styles.css`
+to `<Vault>/.obsidian/plugins/<manifest.id>/`. They require an explicit vault
+path or `BETTERHOME_VAULT` (`NECROS_VAULT` is accepted as a legacy alias).
+CI runs the verification suite on Ubuntu, macOS and Windows.
 
 `styles.css` is generated from `src/styles/` by `scripts/build-css.mjs`; do not
 edit it by hand. Tests use Vitest with jsdom; `tests/e2e/clean-vault-onboarding.test.ts`
