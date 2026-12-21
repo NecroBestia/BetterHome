@@ -18,6 +18,7 @@ import {
   existsSync,
   mkdirSync,
   readFileSync,
+  realpathSync,
   statSync,
   writeFileSync,
 } from "node:fs";
@@ -209,12 +210,21 @@ export async function installPlugin(
   return { dest, id: manifest.id, version: manifest.version, source };
 }
 
+function canonicalPath(file) {
+  try {
+    return realpathSync(file);
+  } catch {
+    return resolve(file);
+  }
+}
+
 function isMainModule() {
   const entry = process.argv[1];
   if (!entry) return false;
   const self = fileURLToPath(import.meta.url);
-  const left = resolve(entry);
-  const right = resolve(self);
+  // realpath resolves OS symlinks (for example macOS /var -> /private/var).
+  const left = canonicalPath(entry);
+  const right = canonicalPath(self);
   return process.platform === "win32"
     ? left.toLowerCase() === right.toLowerCase()
     : left === right;

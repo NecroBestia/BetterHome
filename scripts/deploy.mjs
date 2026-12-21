@@ -1,4 +1,11 @@
-import { copyFileSync, existsSync, mkdirSync, readFileSync, statSync } from "node:fs";
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  realpathSync,
+  statSync,
+} from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -68,11 +75,19 @@ export function deploy({
   return dest;
 }
 
+function canonicalPath(file) {
+  try {
+    return realpathSync(file);
+  } catch {
+    return resolve(file);
+  }
+}
+
 function isMainModule() {
   const entry = process.argv[1];
   if (!entry) return false;
-  const left = resolve(entry);
-  const right = resolve(fileURLToPath(import.meta.url));
+  const left = canonicalPath(entry);
+  const right = canonicalPath(fileURLToPath(import.meta.url));
   return process.platform === "win32"
     ? left.toLowerCase() === right.toLowerCase()
     : left === right;

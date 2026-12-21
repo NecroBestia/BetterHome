@@ -1,0 +1,8 @@
+# Normalize text files to LF on every platform (Windows included) so tests
+# that hash or parse source files behave identically across OSes.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
