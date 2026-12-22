@@ -4,6 +4,14 @@ Todos los cambios notables de BetterHome (antes Necros Home) se documentan acá.
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/);
 las versiones se numeran con [SemVer](https://semver.org/lang/es/).
 
+## [0.5.1] — 2026-12-22
+
+### Corregido
+
+- **Ramos académicos**: las tarjetas de una misma fila ahora comparten la
+  altura de la más alta (`align-items: stretch` en la grilla de activos y en
+  la de secciones), evitando huecos y tarjetas desparejas dentro del widget.
+
 ## [0.5.0] — 2026-12-21
 
 Primera versión pública como **BetterHome** (antes Necros Home).

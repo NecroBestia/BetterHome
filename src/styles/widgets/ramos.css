@@ -16,11 +16,13 @@
   container-name: nv-ramos;
 }
 
+/* Las tarjetas de una misma fila comparten la altura de la más alta para que
+   la grilla no quede despareja con huecos al costado. */
 .nv-ramos__active {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(420px, 100%), 1fr));
   gap: 12px;
-  align-items: start;
+  align-items: stretch;
 }
 
 .nv-ramos__card-empty {
@@ -391,7 +393,7 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(420px, 100%), 1fr));
   gap: 12px;
-  align-items: start;
+  align-items: stretch;
 }
 
 .nv-ramos__section-body[hidden] {
